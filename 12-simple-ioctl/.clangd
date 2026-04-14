@@ -1,0 +1,31 @@
+CompileFlags:
+    Add:
+        # Compiler and standard
+        - "--target=aarch64-linux-gnu"
+        - "-std=gnu11"
+        - "-nostdinc"
+
+        # Defines
+        - "-D__KERNEL__"
+        - "-DMODULE"
+
+        # Include Paths
+        - "-I/usr/src/linux-headers-6.12.47+rpt-common-rpi/arch/arm64/include"
+        - "-I/usr/src/linux-headers-6.12.47+rpt-rpi-v8/arch/arm64/include/generated"
+        - "-I/usr/src/linux-headers-6.12.47+rpt-common-rpi/include"
+        - "-I/usr/src/linux-headers-6.12.47+rpt-rpi-v8/include"
+        - "-I/usr/src/linux-headers-6.12.47+rpt-common-rpi/arch/arm64/include/uapi"
+        - "-I/usr/src/linux-headers-6.12.47+rpt-rpi-v8/arch/arm64/include/generated/uapi"
+        - "-I/usr/src/linux-headers-6.12.47+rpt-common-rpi/include/uapi"
+        - "-I/usr/src/linux-headers-6.12.47+rpt-rpi-v8/include/generated/uapi"
+
+        # Forced Includes
+        - "-include"
+        - "/usr/src/linux-headers-6.12.47+rpt-common-rpi/include/linux/compiler-version.h"
+        - "-include"
+        - "/usr/src/linux-headers-6.12.47+rpt-common-rpi/include/linux/kconfig.h"
+        - "-include"
+        - "/usr/src/linux-headers-6.12.47+rpt-common-rpi/include/linux/compiler_types.h"
+
+    # Use the specific cross-compiler driver
+    Compiler: /usr/bin/aarch64-linux-gnu-gcc-14

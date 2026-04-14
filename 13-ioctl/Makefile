@@ -1,0 +1,24 @@
+MOD_NAME := kmodule
+
+obj-m += $(MOD_NAME).o
+
+all: $(MOD_NAME).ko test.out
+
+$(MOD_NAME).ko: $(MOD_NAME).c Makefile
+	make -C /lib/modules/$(shell uname -r)/build M=$(PWD) LLVM=1 modules
+	@modinfo $@
+
+clean:
+	mv compile_commands.json compile_commands.keep
+	make -C /lib/modules/$(shell uname -r)/build M=$(PWD) clean
+	rm -f test.out
+	mv compile_commands.keep compile_commands.json
+
+test.out: test.c
+	cc $< -o $@
+
+insmod: $(MOD_NAME).ko
+	sudo insmod $<
+
+rmmod:
+	sudo rmmod $(MOD_NAME).ko

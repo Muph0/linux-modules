@@ -1,0 +1,13 @@
+/dts-v1/;
+/plugin/;
+
+&i2c_arm {
+    #address-cells = <1>;
+    #size-cells = <0>;
+
+    htu21d@40 {
+        compatible = "meas,htu21d";
+        reg = <0x40>;
+        status = "okay";
+    };
+};

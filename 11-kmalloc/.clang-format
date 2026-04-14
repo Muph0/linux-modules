@@ -1,0 +1,25 @@
+---
+Language: Cpp
+BasedOnStyle: LLVM
+
+# Indentation and Tabs (The most important kernel rule)
+UseTab: Always
+TabWidth: 8
+IndentWidth: 8
+ContinuationIndentWidth: 8
+
+# Layout
+ColumnLimit: 80
+MaxEmptyLinesToKeep: 2
+
+# Braces and Spacing
+BreakBeforeBraces: Linux
+AllowShortBlocksOnASingleLine: false
+AllowShortFunctionsOnASingleLine: None
+SpaceAfterCStyleCast: false
+SpaceBeforeParens: ControlStatements
+
+# Pointers and Alignment
+PointerAlignment: Right
+AlignAfterOpenBracket: Align
+---

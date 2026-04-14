@@ -1,0 +1,41 @@
+# ------------------------------------------------------------------------------
+# Build Artifacts
+# ------------------------------------------------------------------------------
+# Object files and Executables
+*.o
+a.out
+
+# Kernel Module Build Files
+*.ko
+*.mod
+*.mod.c
+*.mod.o
+.*.cmd
+Module.symvers
+modules.order
+
+# Compiled Device Tree Overlays
+*.dtbo
+*.dtb
+
+# ------------------------------------------------------------------------------
+# IDE, Editor, and Tooling Configurations
+# ------------------------------------------------------------------------------
+# VS Code
+.vscode/
+
+# Zed Editor
+.zed/
+
+# ------------------------------------------------------------------------------
+# Caches and Language Servers
+# ------------------------------------------------------------------------------
+# General / Clangd cache
+.cache/
+.clangd/
+
+# Generated compilation databases
+compile_commands.json
+
+# Generated rust-analyzer project files
+rust-project.json
